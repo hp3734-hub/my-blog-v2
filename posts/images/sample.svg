@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-labelledby="t">
+  <title id="t">산과 해가 있는 풍경</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#eff6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#sky)"/>
+  <circle cx="610" cy="110" r="52" fill="#fbbf24"/>
+  <path d="M0 300 L170 150 L290 250 L420 120 L600 290 L800 190 L800 360 L0 360 Z" fill="#93c5fd"/>
+  <path d="M0 330 L210 230 L360 310 L520 220 L800 320 L800 360 L0 360 Z" fill="#2563eb"/>
+</svg>

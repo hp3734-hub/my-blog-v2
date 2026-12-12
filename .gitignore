@@ -1,0 +1,14 @@
+# 운영체제·편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code 개인 설정 (launch.json은 공유)
+.claude/settings.local.json
+
+# 로그·임시 파일
+*.log
+*.tmp
+node_modules/

@@ -1,0 +1,2 @@
+# 줄바꿈을 LF로 통일 (Windows에서도 LF로 저장·체크아웃)
+* text=auto eol=lf
