@@ -124,6 +124,16 @@ node serve.mjs
 
 그다음 브라우저에서 `http://localhost:8000`을 엽니다.
 
+## 배포 (GitHub Pages)
+
+- **저장소:** https://github.com/hp3734-hub/my-blog-v2 (공개, 기본 브랜치 `main`)
+- **사이트:** https://hp3734-hub.github.io/my-blog-v2/
+- **방식:** `main` 브랜치의 루트(`/`)를 그대로 배포합니다. 빌드 단계나 GitHub Actions는 없고, `git push` 후 1~2분 뒤 반영됩니다.
+- **`.nojekyll`을 지우지 않습니다.** 이 파일이 없으면 GitHub Pages의 Jekyll이 프론트매터가 있는 `posts/*.md`를 HTML로 바꿔 버려서, 블로그가 원본 `.md`를 `fetch`하지 못합니다.
+- **경로는 상대 경로로 씁니다.** 사이트가 도메인 루트가 아니라 `/my-blog-v2/` 아래에 있으므로, `/css/style.css`처럼 `/`로 시작하는 경로는 깨집니다.
+- **이름이 비슷한 다른 저장소 주의:** 같은 계정의 `hp3734-hub/my-blog`는 별개 프로젝트(웹앱 포트폴리오)이고 따로 배포 중입니다. 그쪽으로 푸시하지 않습니다.
+- **커밋 작성자 이메일:** 공개 저장소이므로 이 저장소에는 GitHub noreply 주소(`363849275+hp3734-hub@users.noreply.github.com`)를 씁니다 (`git config user.email`, 저장소 단위 설정).
+
 ## 변경 후 확인할 것
 
 - 라이트/다크 모드 양쪽에서 목록·상세 페이지가 잘 보이는지
