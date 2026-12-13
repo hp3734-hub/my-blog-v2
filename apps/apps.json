@@ -10,5 +10,17 @@
       "src": "apps/merge-tiles/index.html?embed=1"
     },
     "tags": ["게임", "퍼즐"]
+  },
+  {
+    "slug": "pixel-editor",
+    "title": "콕콕",
+    "subtitle": "16×16 칸에 점을 찍는 픽셀 아트 그림판",
+    "description": "칸을 콕콕 눌러 도트 그림을 그리고, 완성하면 PNG 파일로 저장해 보세요.",
+    "path": "apps/pixel-editor/index.html",
+    "preview": {
+      "type": "iframe",
+      "src": "apps/pixel-editor/index.html?embed=1"
+    },
+    "tags": ["도구", "그림"]
   }
 ]

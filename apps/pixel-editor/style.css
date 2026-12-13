@@ -1,0 +1,700 @@
+/* ───────────── 테마 변수 (블로그 css/style.css에서 복사) ───────────── */
+
+:root {
+  --bg: #fdfdfc;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-contrast: #ffffff;
+  --border: #e5e7eb;
+  --code-bg: #f3f4f6;
+
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "D2Coding", Consolas, monospace;
+
+  --radius: 10px;
+
+  /* 앱 전용: 투명 칸 체크무늬, 격자선, 키보드 커서 */
+  --checker-a: #ffffff;
+  --checker-b: #e5e7eb;
+  --grid-line: rgba(15, 23, 42, 0.12);
+  --cursor-ring: var(--accent);
+  /* 버튼 테두리 등 비텍스트 요소 (3:1 이상) */
+  --control-border: #87909a;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #16181d;
+  --surface: #1c1f26;
+  --text: #e6e6e6;
+  --muted: #a0a7b4;
+  --accent: #7aa2ff;
+  --accent-hover: #a3bfff;
+  --accent-soft: rgba(122, 162, 255, 0.12);
+  --accent-contrast: #10131a;
+  --border: #2d323c;
+  --code-bg: #22262e;
+
+  --checker-a: #2a2e36;
+  --checker-b: #22262e;
+  --grid-line: rgba(255, 255, 255, 0.1);
+  --control-border: #6b7280;
+
+  color-scheme: dark;
+}
+
+/* ───────────── 기본 ───────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* 투명을 나타내는 체크무늬 (칸 하나에 2×2) */
+.checker {
+  background-color: var(--checker-a);
+  background-image: conic-gradient(
+    var(--checker-b) 25%,
+    var(--checker-a) 0 50%,
+    var(--checker-b) 0 75%,
+    var(--checker-a) 0
+  );
+}
+
+/* ───────────── 레이아웃 (모바일 우선) ───────────── */
+
+.app {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.app-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "back toggle"
+    "title title"
+    "sub sub";
+  align-items: center;
+}
+
+.app-header__back {
+  grid-area: back;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.app-header__back:hover {
+  text-decoration: underline;
+}
+
+.app-header__title {
+  grid-area: title;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.app-header__subtitle {
+  grid-area: sub;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* 블로그와 같은 해·달 토글 */
+.theme-toggle {
+  grid-area: toggle;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.editor > * {
+  min-width: 0;
+}
+
+.section-title {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ───────────── 버튼 ───────────── */
+
+.button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.button--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.button--secondary {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.button--secondary:hover {
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+}
+
+.button--secondary[aria-pressed="false"] {
+  border-color: var(--control-border);
+  color: var(--muted);
+}
+
+.button--text {
+  min-width: 44px;
+  padding: 0.5rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.button--text:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.button:disabled {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ───────────── 도구 모음 ───────────── */
+
+.toolbar {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.toolbar__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.current-color {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 4.5rem;
+}
+
+.current-color__swatch {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--control-border);
+  border-radius: calc(var(--radius) - 4px);
+  background-size: 50% 50%;
+}
+
+.current-color__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tools {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 44px;
+  min-height: 56px;
+  padding: 0.25rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tool svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tool:hover {
+  border-color: var(--accent);
+}
+
+/* 선택된 도구: 배경 + 굵은 테두리 + 굵은 글자 (색만으로 구분하지 않음) */
+.tool[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.toolbar__row--actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+}
+
+.toolbar__row--actions .button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+/* ───────────── 격자 ───────────── */
+
+.canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(16, 1fr);
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 1px solid var(--control-border);
+  background-color: var(--checker-a);
+  background-image: conic-gradient(
+    var(--checker-b) 25%,
+    var(--checker-a) 0 50%,
+    var(--checker-b) 0 75%,
+    var(--checker-a) 0
+  );
+  /* 한 칸 크기마다 2×2 체크 */
+  background-size: 6.25% 6.25%;
+  cursor: crosshair;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.canvas__cell {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 격자선: 화면 표시용 (PNG에는 들어가지 않음) */
+.canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(to right, var(--grid-line) 0 1px, transparent 1px 6.25%),
+    repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px 6.25%);
+  pointer-events: none;
+}
+
+.canvas--no-grid::after {
+  display: none;
+}
+
+/* 키보드 커서 칸 */
+.canvas__cursor {
+  position: absolute;
+  top: calc(var(--row, 0) * 6.25%);
+  left: calc(var(--col, 0) * 6.25%);
+  z-index: 1;
+  display: none;
+  width: 6.25%;
+  height: 6.25%;
+  box-shadow: 0 0 0 1px var(--surface), inset 0 0 0 2px var(--cursor-ring), inset 0 0 0 3px var(--surface);
+  outline: 2px solid var(--cursor-ring);
+  pointer-events: none;
+}
+
+.canvas:focus-visible .canvas__cursor,
+.canvas--keyboard:focus .canvas__cursor {
+  display: block;
+}
+
+/* ───────────── 팔레트 ───────────── */
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 0.25rem;
+}
+
+.swatch {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  cursor: pointer;
+}
+
+.swatch:hover {
+  border-color: var(--control-border);
+}
+
+/* 선택된 색: 바깥 링 + 가운데 ✓ */
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text);
+}
+
+.swatch[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--check, #000000);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.add-color {
+  position: relative;
+  grid-column: span 2;
+  min-height: 44px;
+}
+
+.add-color__face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--control-border);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* 색 입력을 보이는 버튼 위에 투명하게 겹쳐 둠 (숨긴 입력의 click()이 막히는 브라우저 대비) */
+.add-color__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.add-color:hover .add-color__face {
+  border-color: var(--accent);
+}
+
+.add-color:focus-within .add-color__face {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.custom-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.custom-head .section-title {
+  margin: 0;
+}
+
+.custom-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ───────────── 저장 줄 ───────────── */
+
+.save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.save-row__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.save-row__select {
+  min-height: 44px;
+  min-width: 5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.save-row__size {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.save-row .button--primary {
+  margin-left: auto;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.fallback {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.fallback__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.5rem;
+  border: 1px solid var(--border);
+  image-rendering: pixelated;
+  background-color: var(--checker-a);
+  background-image: conic-gradient(
+    var(--checker-b) 25%,
+    var(--checker-a) 0 50%,
+    var(--checker-b) 0 75%,
+    var(--checker-a) 0
+  );
+  background-size: 6.25% 6.25%;
+}
+
+/* ───────────── footer ───────────── */
+
+.app-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.app-footer__full {
+  display: none;
+}
+
+kbd {
+  padding: 0 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+/* ───────────── 데스크톱: 두 단 (임베드 제외) ───────────── */
+
+@media (min-width: 48rem) {
+  :root:not([data-embed="1"]) .editor {
+    grid-template-columns: minmax(0, 32rem) minmax(24rem, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  :root:not([data-embed="1"]) .canvas-area {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+  }
+
+  :root:not([data-embed="1"]) .toolbar,
+  :root:not([data-embed="1"]) .palette-area,
+  :root:not([data-embed="1"]) .save-area {
+    grid-column: 2;
+  }
+
+  /* 오른쪽 단 최소 24rem(384px): 팔레트 8칸(8×44px + 7×0.25rem = 380px)과 도구 글자가 항상 들어감 */
+
+  :root:not([data-embed="1"]) .toolbar__row--actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root:not([data-embed="1"]) .app-footer__short {
+    display: none;
+  }
+
+  :root:not([data-embed="1"]) .app-footer__full {
+    display: block;
+  }
+}
+
+/* ───────────── 임베드 모드 (?embed=1) ───────────── */
+
+[data-embed="1"] .app {
+  max-width: 34rem;
+  padding: 0.5rem;
+}
+
+[data-embed="1"] .app-header {
+  grid-template-areas: "title toggle";
+}
+
+[data-embed="1"] .app-header__back,
+[data-embed="1"] .app-header__subtitle,
+[data-embed="1"] .app-footer {
+  display: none;
+}
+
+[data-embed="1"] .editor {
+  margin-top: 0.5rem;
+}
+
+/* ───────────── 움직임 줄이기 ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
