@@ -1,0 +1,611 @@
+/* ───────────── 테마 변수 (블로그 css/style.css에서 복사) ───────────── */
+
+:root {
+  --bg: #fdfdfc;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-contrast: #ffffff;
+  --border: #e5e7eb;
+  --code-bg: #f3f4f6;
+  --overlay-bg: rgba(253, 253, 252, 0.86);
+
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "D2Coding", Consolas, monospace;
+
+  --radius: 10px;
+  --gap: 0.5rem;
+
+  /* 타일 색: 강조색(파랑) 한 가지의 명도 단계. 라이트는 클수록 진해짐 */
+  --tile-2-bg: #eef3fe;     --tile-2-fg: #1f2328;
+  --tile-4-bg: #dbe6fd;     --tile-4-fg: #1f2328;
+  --tile-8-bg: #bfd3fb;     --tile-8-fg: #1f2328;
+  --tile-16-bg: #93b4f7;    --tile-16-fg: #1f2328;
+  --tile-32-bg: #6a95f2;    --tile-32-fg: #1f2328;
+  --tile-64-bg: #2563eb;    --tile-64-fg: #ffffff;
+  --tile-128-bg: #1d4ed8;   --tile-128-fg: #ffffff;
+  --tile-256-bg: #1e40af;   --tile-256-fg: #ffffff;
+  --tile-512-bg: #1e3a8a;   --tile-512-fg: #ffffff;
+  --tile-1024-bg: #172554;  --tile-1024-fg: #ffffff;
+  --tile-2048-bg: #0f172a;  --tile-2048-fg: #ffffff;
+  --tile-super-bg: #0b1020; --tile-super-fg: #ffffff;
+  --tile-ring: var(--accent);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #16181d;
+  --surface: #1c1f26;
+  --text: #e6e6e6;
+  --muted: #a0a7b4;
+  --accent: #7aa2ff;
+  --accent-hover: #a3bfff;
+  --accent-contrast: #10131a;
+  --border: #2d323c;
+  --code-bg: #22262e;
+  --overlay-bg: rgba(22, 24, 29, 0.86);
+
+  /* 다크는 클수록 밝아짐 */
+  --tile-2-bg: #232a38;     --tile-2-fg: #e6e6e6;
+  --tile-4-bg: #26314a;     --tile-4-fg: #e6e6e6;
+  --tile-8-bg: #2b3b5e;     --tile-8-fg: #e6e6e6;
+  --tile-16-bg: #324777;    --tile-16-fg: #e6e6e6;
+  --tile-32-bg: #3a5592;    --tile-32-fg: #e6e6e6;
+  --tile-64-bg: #4767b0;    --tile-64-fg: #ffffff;
+  --tile-128-bg: #5a7fd0;   --tile-128-fg: #10131a;
+  --tile-256-bg: #7aa2ff;   --tile-256-fg: #10131a;
+  --tile-512-bg: #a3bfff;   --tile-512-fg: #10131a;
+  --tile-1024-bg: #c9d8ff;  --tile-1024-fg: #10131a;
+  --tile-2048-bg: #e6edff;  --tile-2048-fg: #10131a;
+  --tile-super-bg: #f5f8ff; --tile-super-fg: #10131a;
+  --tile-ring: var(--surface);
+
+  color-scheme: dark;
+}
+
+/* ───────────── 기본 ───────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────── 레이아웃 (모바일 우선) ───────────── */
+
+.app {
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.app-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.app-header__back:hover {
+  text-decoration: underline;
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.app-header__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* 블로그와 같은 해·달 토글 */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+.game {
+  margin-top: 1rem;
+}
+
+/* ───────────── 점수판과 버튼 ───────────── */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.scores,
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.scores > *,
+.actions > * {
+  flex: 1 1 0;
+}
+
+.score {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.score__label {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.score__value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 점수가 오를 때 잠깐 떠오르는 +점수 */
+.score__plus {
+  position: absolute;
+  right: 1rem;
+  top: 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  pointer-events: none;
+  animation: float-up 600ms ease-out forwards;
+}
+
+@keyframes float-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+.button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.button--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.button--secondary {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.button--secondary:hover {
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+}
+
+.button:disabled {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ───────────── 격자 ───────────── */
+
+.board {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  padding: var(--gap);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  container-type: inline-size;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.board__cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--gap);
+  width: 100%;
+  height: 100%;
+}
+
+.board__cell {
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--code-bg);
+}
+
+.board__tiles {
+  position: absolute;
+  inset: var(--gap);
+}
+
+.tile {
+  --tile-bg: var(--tile-2-bg);
+  --tile-fg: var(--tile-2-fg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc((100% - 3 * var(--gap)) / 4);
+  height: calc((100% - 3 * var(--gap)) / 4);
+  transform: translate(
+    calc(var(--col) * (100% + var(--gap))),
+    calc(var(--row) * (100% + var(--gap)))
+  );
+  transition: transform 100ms ease-out;
+}
+
+.tile__inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--tile-bg);
+  color: var(--tile-fg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 10cqi;
+  line-height: 1;
+}
+
+.tile[data-digits="3"] .tile__inner { font-size: 8.5cqi; }
+.tile[data-digits="4"] .tile__inner { font-size: 7cqi; }
+.tile[data-digits="5"] .tile__inner { font-size: 5.8cqi; }
+
+.tile[data-value="2"] .tile__inner { box-shadow: inset 0 0 0 1px var(--border); }
+
+.tile[data-value="4"] { --tile-bg: var(--tile-4-bg); --tile-fg: var(--tile-4-fg); }
+.tile[data-value="8"] { --tile-bg: var(--tile-8-bg); --tile-fg: var(--tile-8-fg); }
+.tile[data-value="16"] { --tile-bg: var(--tile-16-bg); --tile-fg: var(--tile-16-fg); }
+.tile[data-value="32"] { --tile-bg: var(--tile-32-bg); --tile-fg: var(--tile-32-fg); }
+.tile[data-value="64"] { --tile-bg: var(--tile-64-bg); --tile-fg: var(--tile-64-fg); }
+.tile[data-value="128"] { --tile-bg: var(--tile-128-bg); --tile-fg: var(--tile-128-fg); }
+.tile[data-value="256"] { --tile-bg: var(--tile-256-bg); --tile-fg: var(--tile-256-fg); }
+.tile[data-value="512"] { --tile-bg: var(--tile-512-bg); --tile-fg: var(--tile-512-fg); }
+.tile[data-value="1024"] { --tile-bg: var(--tile-1024-bg); --tile-fg: var(--tile-1024-fg); }
+.tile[data-value="2048"] { --tile-bg: var(--tile-2048-bg); --tile-fg: var(--tile-2048-fg); }
+.tile[data-value="super"] { --tile-bg: var(--tile-super-bg); --tile-fg: var(--tile-super-fg); }
+
+/* 2048 이상은 색만으로 구분하지 않도록 안쪽 링 */
+.tile[data-value="2048"] .tile__inner,
+.tile[data-value="super"] .tile__inner {
+  box-shadow: inset 0 0 0 3px var(--tile-ring);
+}
+
+.tile--new .tile__inner {
+  animation: tile-appear 120ms ease-out;
+}
+
+.tile--merged .tile__inner {
+  animation: tile-pop 140ms ease-out;
+}
+
+.tile--merged {
+  z-index: 1;
+}
+
+@keyframes tile-appear {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tile-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* 연타 시 애니메이션을 끝 상태로 건너뛸 때 */
+.board--instant .tile,
+.board--instant .tile__inner {
+  transition: none;
+  animation: none;
+}
+
+/* ───────────── 안내 창 (격자 위에만 겹침) ───────────── */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--overlay-bg);
+  text-align: center;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay__title {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.overlay__text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.overlay__text strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ───────────── 조작 안내 ───────────── */
+
+.hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.hint p {
+  margin: 0;
+}
+
+.hint__keys {
+  display: none;
+}
+
+/* ───────────── 넓은 화면 ───────────── */
+
+@media (min-width: 40rem) {
+  .app {
+    padding-top: 1.5rem;
+  }
+
+  .app-header__title {
+    font-size: 2rem;
+  }
+
+  .game {
+    margin-top: 1.5rem;
+  }
+
+  .controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+
+  .scores > *,
+  .actions > * {
+    flex: 0 0 auto;
+  }
+
+  .score {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 5.5rem;
+    padding: 0.5rem 1rem;
+    line-height: 1.3;
+  }
+
+  .actions {
+    align-items: center;
+  }
+
+  .hint__touch {
+    display: none;
+  }
+
+  .hint__keys {
+    display: block;
+  }
+}
+
+/* 낮은 화면(예: 375×667)에서 헤더~격자가 한 화면에 들어오게 */
+@media (max-height: 700px) and (max-width: 39.99rem) {
+  .app {
+    padding-top: 0.25rem;
+  }
+
+  .app-header__title {
+    font-size: 1.25rem;
+  }
+
+  .app-header__subtitle {
+    font-size: 0.875rem;
+  }
+
+  .game {
+    margin-top: 0.5rem;
+  }
+
+  .controls {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* ───────────── 임베드 모드 (?embed=1) ───────────── */
+
+[data-embed] .app-header__back,
+[data-embed] .hint {
+  display: none;
+}
+
+[data-embed] .app {
+  padding: 0.5rem;
+}
+
+[data-embed] .app-header__bar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+[data-embed] .app-header {
+  position: relative;
+}
+
+[data-embed] .app-header__title {
+  font-size: 1.25rem;
+  padding-right: 3.5rem;
+}
+
+[data-embed] .game {
+  margin-top: 0.5rem;
+}
+
+[data-embed] .controls {
+  margin-bottom: 0.5rem;
+}
+
+/* ───────────── 움직임 줄이기 ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .score__plus {
+    display: none;
+  }
+}

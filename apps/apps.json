@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "merge-tiles",
+    "title": "포개기",
+    "subtitle": "같은 수끼리 밀어 합치는 4×4 퍼즐",
+    "description": "방향키나 스와이프로 숫자 타일을 밀어 같은 수를 포개고, 2048을 만들어 보세요.",
+    "path": "apps/merge-tiles/index.html",
+    "preview": {
+      "type": "iframe",
+      "src": "apps/merge-tiles/index.html?embed=1"
+    },
+    "tags": ["게임", "퍼즐"]
+  }
+]
