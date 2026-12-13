@@ -246,9 +246,11 @@ export function deserialize(text) {
   if (!data || typeof data !== 'object') return null;
   const { grid, score, won, keepPlaying } = data;
   if (!Array.isArray(grid) || grid.length !== CELLS || !grid.every(isTileValue)) return null;
-  if (!Number.isInteger(score) || score < 0) return null;
+  if (!Number.isSafeInteger(score) || score < 0) return null;
   if (typeof won !== 'boolean' || typeof keepPlaying !== 'boolean') return null;
   if (grid.every((v) => v === 0)) return null;
-  // over는 저장값을 믿지 않고 격자로 다시 판정합니다
-  return createState(grid, { score, won: won || hasValue(grid, TARGET), keepPlaying, over: !canMove(grid) });
+  // won과 over는 저장값을 믿지 않고 격자로 다시 판정합니다.
+  // 타일은 커지기만 하므로, 목표 이상인 타일이 있으면 한 번은 목표를 달성한 판입니다.
+  const reached = grid.some((v) => v >= TARGET);
+  return createState(grid, { score, won: reached, keepPlaying, over: !canMove(grid) });
 }

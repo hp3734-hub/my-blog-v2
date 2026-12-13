@@ -256,6 +256,13 @@ test('잘못된 값이면 null', () => {
   assert.equal(deserialize(JSON.stringify({ ...ok, score: -1 })), null);
   assert.equal(deserialize(JSON.stringify({ ...ok, won: 'yes' })), null);
   assert.equal(deserialize(JSON.stringify({ ...ok, grid: new Array(16).fill(0) })), null);
+  assert.equal(deserialize(JSON.stringify({ ...ok, score: 1e100 })), null);
+});
+test('저장된 won은 격자로 다시 판정', () => {
+  const small = JSON.parse(serialize(createState([2, 4, ...new Array(14).fill(0)])));
+  assert.equal(deserialize(JSON.stringify({ ...small, won: true })).won, false);
+  const big = JSON.parse(serialize(createState([4096, 2, ...new Array(14).fill(0)], { keepPlaying: true })));
+  assert.equal(deserialize(JSON.stringify({ ...big, won: false })).won, true);
 });
 
 console.log(`\n결과: ${passed}개 통과, ${failed}개 실패`);
